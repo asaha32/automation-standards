@@ -1,0 +1,53 @@
+{
+  "name": "@your-org/ui-testing-selenium-preset",
+  "version": "1.0.0",
+  "description": "Selenium preset for UI testing standards",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/**/*",
+    "jest.config.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:debug": "jest --detectOpenHandles",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write src"
+  },
+  "keywords": [
+    "selenium",
+    "testing",
+    "ui-testing",
+    "automation",
+    "preset"
+  ],
+  "author": "Your Organization",
+  "license": "MIT",
+  "dependencies": {
+    "@your-org/ui-testing-core": "workspace:*"
+  },
+  "devDependencies": {
+    "selenium-webdriver": "^4.0.0",
+    "@types/jest": "^29.0.0",
+    "@types/node": "^20.0.0",
+    "jest": "^29.0.0",
+    "ts-jest": "^29.0.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "selenium-webdriver": ">=4.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/ui-testing-standards.git",
+    "directory": "packages/selenium-preset"
+  },
+  "publishConfig": {
+    "registry": "https://npm.your-org.com"
+  }
+}

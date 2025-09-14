@@ -1,0 +1,50 @@
+{
+  "name": "@your-org/ui-testing-cypress-preset",
+  "version": "1.0.0",
+  "description": "Cypress preset for UI testing standards",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/**/*",
+    "cypress.config.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "test": "cypress run",
+    "test:open": "cypress open",
+    "test:headed": "cypress run --headed",
+    "test:debug": "cypress run --debug",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write src"
+  },
+  "keywords": [
+    "cypress",
+    "testing",
+    "ui-testing",
+    "automation",
+    "preset"
+  ],
+  "author": "Your Organization",
+  "license": "MIT",
+  "dependencies": {
+    "@your-org/ui-testing-core": "workspace:*"
+  },
+  "devDependencies": {
+    "cypress": "^13.0.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "cypress": ">=13.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/ui-testing-standards.git",
+    "directory": "packages/cypress-preset"
+  },
+  "publishConfig": {
+    "registry": "https://npm.your-org.com"
+  }
+}

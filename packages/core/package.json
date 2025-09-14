@@ -1,0 +1,47 @@
+{
+  "name": "@your-org/ui-testing-core",
+  "version": "1.0.0",
+  "description": "Core utilities and helpers for UI testing frameworks",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/**/*",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "test": "jest",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write src"
+  },
+  "keywords": [
+    "testing",
+    "ui-testing",
+    "automation",
+    "utilities",
+    "helpers"
+  ],
+  "author": "Your Organization",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/jest": "^29.0.0",
+    "@types/node": "^20.0.0",
+    "jest": "^29.0.0",
+    "ts-jest": "^29.0.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "@playwright/test": ">=1.40.0",
+    "cypress": ">=13.0.0",
+    "selenium-webdriver": ">=4.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/ui-testing-standards.git",
+    "directory": "packages/core"
+  },
+  "publishConfig": {
+    "registry": "https://npm.your-org.com"
+  }
+}

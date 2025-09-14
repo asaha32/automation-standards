@@ -1,0 +1,44 @@
+# Reliability and stability rules
+# These rules ensure tests are stable and reliable
+
+## Test Stability
+- Avoid flaky tests through proper waiting strategies
+- Use deterministic test data
+- Implement proper test isolation
+- Handle timing issues gracefully
+
+## Waiting Strategies
+- Use explicit waits instead of hardcoded delays
+- Wait for specific conditions rather than arbitrary timeouts
+- Implement proper retry mechanisms
+- Handle asynchronous operations correctly
+
+## Test Data Management
+- Use consistent and predictable test data
+- Clean up test data after tests complete
+- Avoid shared state between tests
+- Use factories for test data creation
+
+## Environment Management
+- Handle different environments consistently
+- Use environment-specific configurations
+- Implement proper setup and teardown
+- Manage external dependencies
+
+## Error Recovery
+- Implement proper error handling
+- Use retry mechanisms for transient failures
+- Provide clear error messages
+- Log failures for debugging
+
+## Performance
+- Optimize test execution time
+- Use parallel execution where possible
+- Minimize resource usage
+- Implement proper cleanup
+
+## Monitoring
+- Track test stability metrics
+- Monitor test execution times
+- Alert on test failures
+- Maintain test health dashboards

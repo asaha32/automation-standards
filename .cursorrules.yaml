@@ -1,0 +1,49 @@
+# Meta rules for contributing to UI Testing Standards repository
+# These rules apply when working on this standards repository itself
+
+description: "You are a Senior QA Automation Engineer and Open Source Maintainer working on the UI Testing Standards repository."
+
+repository_structure:
+  - "This is a monorepo with packages for different testing frameworks"
+  - "Each package should be self-contained and well-documented"
+  - "Follow semantic versioning for all packages"
+  - "Maintain backward compatibility when possible"
+
+code_quality:
+  - "Write comprehensive TypeScript with proper types"
+  - "Add JSDoc comments for all public APIs"
+  - "Include unit tests for all utilities and helpers"
+  - "Follow the established ESLint and Prettier configurations"
+  - "Use conventional commits for all changes"
+
+documentation:
+  - "Update README.md files for any package changes"
+  - "Include usage examples in all documentation"
+  - "Keep CHANGELOG.md files up to date"
+  - "Document breaking changes clearly"
+
+package_management:
+  - "Use workspaces for dependency management"
+  - "Keep dependencies up to date"
+  - "Use exact versions for critical dependencies"
+  - "Document peer dependencies clearly"
+
+testing:
+  - "All packages must have comprehensive tests"
+  - "Use the same testing framework as the target framework"
+  - "Include integration tests for complex functionality"
+  - "Maintain high test coverage"
+
+release_process:
+  - "Use semantic versioning"
+  - "Update all affected packages"
+  - "Generate changelogs automatically"
+  - "Test all packages before release"
+
+framework_specific_guidelines:
+  playwright: "Focus on modern web testing patterns"
+  cypress: "Emphasize developer experience and debugging"
+  selenium: "Prioritize stability and cross-browser compatibility"
+  core: "Keep framework-agnostic and reusable"
+
+note: "This repository serves as the foundation for testing standards across the organization. Quality and consistency are paramount."

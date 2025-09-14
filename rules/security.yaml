@@ -1,0 +1,50 @@
+# Security testing rules
+# These rules ensure proper security testing practices
+
+## Security Testing
+- Test for common security vulnerabilities
+- Validate input sanitization
+- Test authentication and authorization
+- Check for data exposure
+
+## Authentication Testing
+- Test login and logout flows
+- Validate session management
+- Test password policies
+- Check for brute force protection
+
+## Authorization Testing
+- Test role-based access control
+- Validate permission boundaries
+- Test privilege escalation
+- Check for unauthorized access
+
+## Input Validation
+- Test for SQL injection vulnerabilities
+- Validate XSS protection
+- Test for CSRF attacks
+- Check for input sanitization
+
+## Data Protection
+- Test for data encryption
+- Validate secure data transmission
+- Check for data leakage
+- Test data retention policies
+
+## API Security
+- Test API authentication
+- Validate API rate limiting
+- Check for API abuse
+- Test for data exposure
+
+## Compliance
+- Follow security compliance requirements
+- Document security test coverage
+- Maintain security test documentation
+- Regular security audits
+
+## Incident Response
+- Document security test failures
+- Implement security alerting
+- Plan for security incidents
+- Regular security training

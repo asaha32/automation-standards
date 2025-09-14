@@ -1,0 +1,44 @@
+# UI Testing specific rules
+# These rules focus on user interface testing best practices
+
+## Locator Strategy
+- Prefer semantic locators over CSS selectors
+- Use data-testid attributes for complex elements
+- Avoid brittle selectors that break with UI changes
+- Implement proper locator hierarchy (ID > CSS > XPath)
+
+## User Interactions
+- Simulate real user behavior in tests
+- Use proper interaction methods (click, type, select)
+- Handle dynamic content and loading states
+- Test keyboard navigation and accessibility
+
+## Visual Testing
+- Use visual regression testing for UI consistency
+- Test responsive design across different viewports
+- Validate accessibility standards
+- Check for proper error states and loading indicators
+
+## Form Testing
+- Test all form validation scenarios
+- Verify proper error messages
+- Test form submission and success states
+- Handle file uploads and complex inputs
+
+## Navigation Testing
+- Test all navigation paths
+- Verify proper URL changes
+- Test browser back/forward functionality
+- Validate deep linking and routing
+
+## Cross-Browser Testing
+- Test on multiple browsers and devices
+- Handle browser-specific behaviors
+- Validate consistent functionality across platforms
+- Test mobile and desktop experiences
+
+## Performance Testing
+- Measure page load times
+- Test with slow network conditions
+- Validate lazy loading and code splitting
+- Check for memory leaks and performance regressions

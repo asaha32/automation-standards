@@ -1,0 +1,38 @@
+# Accessibility testing rules
+# These rules ensure applications are accessible to all users
+
+## Accessibility Standards
+- Follow WCAG 2.1 AA guidelines
+- Test with screen readers and assistive technologies
+- Validate keyboard navigation
+- Ensure proper color contrast ratios
+
+## Semantic HTML
+- Use proper HTML elements and ARIA attributes
+- Test heading hierarchy and document structure
+- Validate form labels and descriptions
+- Ensure proper focus management
+
+## Testing Tools
+- Use axe-core for automated accessibility testing
+- Test with actual screen readers
+- Validate keyboard-only navigation
+- Check for proper alt text and descriptions
+
+## Common Issues
+- Test for missing alt text on images
+- Validate form field labels and error messages
+- Check for proper heading structure
+- Ensure sufficient color contrast
+
+## User Experience
+- Test with different user abilities
+- Validate clear and concise content
+- Ensure intuitive navigation
+- Test with various input methods
+
+## Compliance
+- Document accessibility requirements
+- Maintain accessibility test coverage
+- Regular accessibility audits
+- User testing with diverse groups

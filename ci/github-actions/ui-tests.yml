@@ -1,0 +1,68 @@
+name: UI Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        framework: [playwright, cypress, selenium]
+        browser: [chrome, firefox, safari]
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+    
+    - name: Install dependencies
+      run: npm ci
+    
+    - name: Install Playwright browsers
+      if: matrix.framework == 'playwright'
+      run: npx playwright install --with-deps
+    
+    - name: Install Cypress
+      if: matrix.framework == 'cypress'
+      run: npx cypress install
+    
+    - name: Run Playwright tests
+      if: matrix.framework == 'playwright'
+      run: npx playwright test --project=${{ matrix.browser }}
+    
+    - name: Run Cypress tests
+      if: matrix.framework == 'cypress'
+      run: npx cypress run --browser ${{ matrix.browser }}
+    
+    - name: Run Selenium tests
+      if: matrix.framework == 'selenium'
+      run: npm test
+    
+    - name: Upload test results
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: test-results-${{ matrix.framework }}-${{ matrix.browser }}
+        path: |
+          test-results/
+          coverage/
+          screenshots/
+          videos/
+    
+    - name: Upload coverage to Codecov
+      uses: codecov/codecov-action@v3
+      if: matrix.framework == 'selenium'
+      with:
+        file: ./coverage/lcov.info
+        flags: ${{ matrix.framework }}-${{ matrix.browser }}
+        name: codecov-umbrella
+        fail_ci_if_error: false

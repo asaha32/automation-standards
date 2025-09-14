@@ -1,0 +1,53 @@
+{
+  "name": "@your-org/ui-testing-standards",
+  "version": "3.0.0",
+  "description": "Comprehensive UI testing standards for Playwright, Cypress, and Selenium with Cursor IDE integration",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "templates/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "lint": "eslint . --ext .ts,.js,.mjs,.cjs",
+    "format": "prettier --write .",
+    "type-check": "tsc --noEmit",
+    "test": "npm run test --workspaces",
+    "clean": "npm run clean --workspaces && rm -rf node_modules",
+    "bootstrap": "npm install && npm run build",
+    "publish-packages": "npm run build && npm publish --workspaces --access public"
+  },
+  "keywords": [
+    "automation",
+    "testing",
+    "playwright",
+    "cypress",
+    "selenium",
+    "cursor",
+    "standards",
+    "monorepo",
+    "ui-testing"
+  ],
+  "author": "Your Organization",
+  "license": "MIT",
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "eslint-config-prettier": "^9.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.0.0",
+    "lerna": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/ui-testing-standards.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.your-org.com"
+  }
+}

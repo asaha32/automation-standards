@@ -1,0 +1,179 @@
+# Cypress-specific testing rules
+# These rules extend the base rules with Cypress-specific best practices
+
+framework: cypress
+extends:
+  - base.yaml
+  - ui.yaml
+  - accessibility.yaml
+  - reliability.yaml
+  - data-and-env.yaml
+  - reporting.yaml
+  - security.yaml
+
+## Cypress Best Practices
+
+### Commands and Setup
+- Use Cypress commands and custom commands for reusable functionality
+- Leverage Cypress's built-in retry-ability and automatic waiting
+- Use `cypress.config.ts` for configuration and environment setup
+- Implement proper command chaining and avoid unnecessary waits
+
+### Locator Strategy
+- Use data-cy attributes for element selection: `cy.get('[data-cy="element"]')`
+- Prefer semantic selectors when data-cy is not available
+- Use role-based selectors for better accessibility
+- Avoid complex CSS selectors that are brittle
+
+### Assertions and Error Handling
+- Use Cypress's built-in assertions: `cy.should()`, `cy.expect()`
+- Leverage Cypress's automatic retry-ability for assertions
+- Use meaningful assertion messages for better debugging
+- Implement proper error handling with `cy.on('fail')` when needed
+- Avoid unnecessary waits - Cypress handles this automatically
+
+### Test Structure and Organization
+- Use `describe` and `it` blocks for logical test organization
+- Implement proper setup and teardown with `beforeEach` and `afterEach`
+- Use custom commands for reusable functionality
+- Follow Cypress best practices for test organization and structure
+
+### API Testing
+- Use `cy.intercept()` for API mocking and stubbing
+- Test API responses and request validation
+- Mock external services for reliable testing
+- Validate API error handling
+
+## File Organization
+
+### Test Files
+- Place E2E tests in `cypress/e2e/` directory
+- Use descriptive file names: `user-login.cy.ts`, `checkout-flow.cy.ts`
+- Group related tests in the same file
+- Use `.cy.ts` extension for test files
+
+### Support Files
+- Place custom commands in `cypress/support/commands.ts`
+- Use `cypress/support/e2e.ts` for global setup
+- Store fixtures in `cypress/fixtures/` directory
+- Place utilities in `cypress/support/` directory
+
+### Configuration Files
+- Keep `cypress.config.ts` in project root
+- Use environment-specific configs when needed
+- Document all configuration options
+
+## Code Style
+
+### TypeScript
+- Use strict TypeScript configuration
+- Define proper interfaces for test data and custom commands
+- Use type assertions sparingly and with proper type guards
+- Prefer `const` over `let` when possible
+
+### Naming Conventions
+- Use camelCase for variables and functions
+- Use PascalCase for classes and interfaces
+- Use kebab-case for file names
+- Use descriptive names that explain intent
+
+### Imports and Exports
+- Use named imports/exports when possible
+- Group imports: external libraries, internal modules, relative imports
+- Use absolute imports for better refactoring support
+
+## Testing Patterns
+
+### Custom Commands
+```typescript
+declare global {
+  namespace Cypress {
+    interface Chainable {
+      login(email: string, password: string): Chainable<Element>;
+      logout(): Chainable<Element>;
+    }
+  }
+}
+
+Cypress.Commands.add('login', (email: string, password: string) => {
+  cy.visit('/login');
+  cy.get('[data-cy="email-input"]').type(email);
+  cy.get('[data-cy="password-input"]').type(password);
+  cy.get('[data-cy="login-button"]').click();
+  cy.url().should('include', '/dashboard');
+});
+```
+
+### Test Structure
+```typescript
+describe('User Authentication', () => {
+  beforeEach(() => {
+    cy.visit('/login');
+  });
+
+  it('should login with valid credentials', () => {
+    cy.get('[data-cy="email-input"]').type('user@example.com');
+    cy.get('[data-cy="password-input"]').type('password123');
+    cy.get('[data-cy="login-button"]').click();
+    cy.url().should('include', '/dashboard');
+  });
+});
+```
+
+### API Testing
+```typescript
+it('should handle API responses', () => {
+  cy.intercept('GET', '/api/users', { fixture: 'users.json' }).as('getUsers');
+  cy.visit('/users');
+  cy.wait('@getUsers');
+  cy.get('[data-cy="user-list"]').should('be.visible');
+});
+```
+
+## Error Prevention
+
+### Common Pitfalls to Avoid
+- Don't use `cy.wait()` with arbitrary timeouts
+- Don't use complex CSS selectors
+- Don't share state between tests
+- Don't use `cy.pause()` in production tests
+- Don't ignore Cypress's automatic waiting
+
+### Best Practices
+- Always use Cypress's built-in waiting mechanisms
+- Implement proper error handling
+- Use custom commands for reusable functionality
+- Validate test data before using it
+- Use proper assertion messages
+
+## Performance Considerations
+
+- Use `cy.intercept()` for API mocking to speed up tests
+- Implement proper resource blocking for faster tests
+- Use fixtures for static test data
+- Avoid unnecessary network requests
+- Use parallel execution where possible
+
+## Security and Privacy
+
+- Never commit sensitive test data
+- Use environment variables for secrets
+- Implement proper test data cleanup
+- Follow data privacy regulations in test data
+- Use proper authentication mechanisms in tests
+
+## Component Testing
+
+- Use Cypress Component Testing for isolated component testing
+- Test component props and state changes
+- Validate component accessibility
+- Test component interactions
+
+## Debugging
+
+- Use Cypress's built-in debugging tools
+- Implement proper logging for test failures
+- Use screenshots and videos for debugging
+- Leverage Cypress's time-travel debugging
+
+Remember: The goal is to create maintainable, reliable, and efficient test automation that provides confidence in the application's quality while being easy to understand and modify.

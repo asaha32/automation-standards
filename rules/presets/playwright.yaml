@@ -1,0 +1,161 @@
+# Playwright-specific testing rules
+# These rules extend the base rules with Playwright-specific best practices
+
+framework: playwright
+extends:
+  - base.yaml
+  - ui.yaml
+  - accessibility.yaml
+  - reliability.yaml
+  - data-and-env.yaml
+  - reporting.yaml
+  - security.yaml
+
+## Playwright Best Practices
+
+### Fixtures and Setup
+- Utilize Playwright fixtures (e.g., `test`, `page`, `expect`) to maintain test isolation and consistency
+- Use `test.beforeEach` and `test.afterEach` for setup and teardown to ensure a clean state for each test
+- Use the `playwright.config.ts` file for global configuration and environment setup
+
+### Locator Strategy
+- Avoid using `page.locator` and always use the recommended built-in and role-based locators:
+  - `page.getByRole` - for buttons, links, form elements
+  - `page.getByLabel` - for form labels
+  - `page.getByText` - for text content
+  - `page.getByTitle` - for title attributes
+  - `page.getByTestId` - whenever `data-testid` is defined on an element
+- Reuse Playwright locators by using variables or constants for commonly used elements
+
+### Assertions and Error Handling
+- Prefer web-first assertions (`toBeVisible`, `toHaveText`, etc.) whenever possible
+- Use `expect` matchers for assertions (`toEqual`, `toContain`, `toBeTruthy`, `toHaveLength`, etc.)
+- Avoid using `assert` statements
+- Implement proper error handling and logging in tests to provide clear failure messages
+- Avoid hardcoded timeouts - use `page.waitFor` with specific conditions or events
+
+### Test Structure and Organization
+- Focus on critical user paths, maintaining tests that are stable, maintainable, and reflect real user behavior
+- Ensure tests run reliably in parallel without shared state conflicts
+- Use projects for multiple browsers and devices to ensure cross-browser compatibility
+- Use built-in config objects like `devices` whenever possible
+
+### Configuration and Environment
+- Follow the guidance and best practices described on "https://playwright.dev/docs/writing-tests"
+- Use environment variables for configuration
+- Implement proper test data management
+- Use Page Object Model pattern for complex applications
+
+## File Organization
+
+### Test Files
+- Place test files in `tests/` directory
+- Use descriptive file names: `user-login.spec.ts`, `checkout-flow.spec.ts`
+- Group related tests in the same file
+- Use `.spec.ts` extension for test files
+
+### Helper Files
+- Place utility functions in `utils/` directory
+- Create page objects in `pages/` directory
+- Store test data in `data/` directory
+- Place fixtures in `fixtures/` directory
+
+### Configuration Files
+- Keep `playwright.config.ts` in project root
+- Use environment-specific configs when needed
+- Document all configuration options
+
+## Code Style
+
+### TypeScript
+- Use strict TypeScript configuration
+- Define proper interfaces for test data and page objects
+- Use type assertions sparingly and with proper type guards
+- Prefer `const` over `let` when possible
+
+### Naming Conventions
+- Use camelCase for variables and functions
+- Use PascalCase for classes and interfaces
+- Use kebab-case for file names
+- Use descriptive names that explain intent
+
+### Imports and Exports
+- Use named imports/exports when possible
+- Group imports: external libraries, internal modules, relative imports
+- Use absolute imports for better refactoring support
+
+## Testing Patterns
+
+### Page Object Model
+```typescript
+class LoginPage {
+  constructor(private page: Page) {}
+  
+  async login(email: string, password: string) {
+    await this.page.getByLabel('Email').fill(email);
+    await this.page.getByLabel('Password').fill(password);
+    await this.page.getByRole('button', { name: 'Sign In' }).click();
+  }
+}
+```
+
+### Test Structure
+```typescript
+test.describe('User Authentication', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/login');
+  });
+
+  test('should login with valid credentials', async ({ page }) => {
+    const loginPage = new LoginPage(page);
+    await loginPage.login('user@example.com', 'password123');
+    await expect(page.getByText('Welcome')).toBeVisible();
+  });
+});
+```
+
+### Data Management
+```typescript
+// Use test data factories
+const testUser = createTestUser({
+  email: 'test@example.com',
+  role: 'admin'
+});
+
+// Use fixtures for complex setup
+test.use({ storageState: 'admin-user.json' });
+```
+
+## Error Prevention
+
+### Common Pitfalls to Avoid
+- Don't use `page.locator()` with complex CSS selectors
+- Don't hardcode wait times - use proper waiting strategies
+- Don't share state between tests
+- Don't use `page.pause()` in production tests
+- Don't ignore accessibility in test selectors
+
+### Best Practices
+- Always use proper waiting strategies
+- Implement retry mechanisms for flaky operations
+- Use proper cleanup in `afterEach` hooks
+- Validate test data before using it
+- Use proper error messages in assertions
+
+## Performance Considerations
+
+- Use `page.waitForLoadState()` for page loads
+- Implement proper resource blocking for faster tests
+- Use `page.route()` for API mocking when appropriate
+- Avoid unnecessary screenshots and videos in CI
+- Use parallel execution where possible
+
+## Security and Privacy
+
+- Never commit sensitive test data
+- Use environment variables for secrets
+- Implement proper test data cleanup
+- Follow data privacy regulations in test data
+- Use proper authentication mechanisms in tests
+
+Remember: The goal is to create maintainable, reliable, and efficient test automation that provides confidence in the application's quality while being easy to understand and modify.

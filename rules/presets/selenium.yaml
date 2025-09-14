@@ -1,0 +1,200 @@
+# Selenium-specific testing rules
+# These rules extend the base rules with Selenium-specific best practices
+
+framework: selenium
+extends:
+  - base.yaml
+  - ui.yaml
+  - accessibility.yaml
+  - reliability.yaml
+  - data-and-env.yaml
+  - reporting.yaml
+  - security.yaml
+
+## Selenium Best Practices
+
+### WebDriver Setup
+- Use WebDriver's explicit waits instead of Thread.sleep()
+- Implement Page Object Model pattern for better maintainability
+- Use meaningful locator strategies (ID, CSS, XPath in that order of preference)
+- Handle dynamic elements with proper waiting strategies
+- Implement proper error handling and logging
+- Use WebDriverManager for driver management
+
+### Locator Strategy
+- Prefer ID selectors when available
+- Use CSS selectors for complex element selection
+- Use XPath as a last resort for complex scenarios
+- Implement proper locator hierarchy
+- Use meaningful locator names and constants
+
+### Assertions and Error Handling
+- Use WebDriver's explicit waits with expected conditions
+- Implement proper assertion libraries (JUnit, TestNG, etc.)
+- Use meaningful assertion messages for better debugging
+- Implement proper error handling and logging
+- Avoid Thread.sleep() - use explicit waits instead
+
+### Test Structure and Organization
+- Follow Selenium best practices for test organization and structure
+- Use proper test frameworks (JUnit, TestNG, etc.)
+- Implement proper setup and teardown
+- Use test data factories for data management
+
+## File Organization
+
+### Test Files
+- Place test files in `tests/` directory
+- Use descriptive file names: `UserLoginTest.java`, `CheckoutFlowTest.java`
+- Group related tests in the same class
+- Use proper test class naming conventions
+
+### Page Objects
+- Create page objects in `pages/` directory
+- Use proper page object naming conventions
+- Implement proper page object structure
+- Use meaningful method names
+
+### Utilities
+- Place utility functions in `utils/` directory
+- Create helper classes for common functionality
+- Store test data in `data/` directory
+- Place configuration in `config/` directory
+
+### Configuration Files
+- Keep WebDriver configuration in appropriate config files
+- Use environment-specific configs when needed
+- Document all configuration options
+
+## Code Style
+
+### Java/TypeScript
+- Use strict typing and proper interfaces
+- Define proper interfaces for test data and page objects
+- Use type assertions sparingly and with proper type guards
+- Prefer `const` over `let` when possible
+
+### Naming Conventions
+- Use camelCase for variables and functions
+- Use PascalCase for classes and interfaces
+- Use kebab-case for file names
+- Use descriptive names that explain intent
+
+### Imports and Exports
+- Use named imports/exports when possible
+- Group imports: external libraries, internal modules, relative imports
+- Use absolute imports for better refactoring support
+
+## Testing Patterns
+
+### Page Object Model
+```typescript
+class LoginPage {
+  private driver: WebDriver;
+  private emailInput: By = By.id('email');
+  private passwordInput: By = By.id('password');
+  private loginButton: By = By.css('button[type="submit"]');
+  
+  constructor(driver: WebDriver) {
+    this.driver = driver;
+  }
+  
+  async login(email: string, password: string) {
+    await this.driver.findElement(this.emailInput).sendKeys(email);
+    await this.driver.findElement(this.passwordInput).sendKeys(password);
+    await this.driver.findElement(this.loginButton).click();
+  }
+}
+```
+
+### Test Structure
+```typescript
+describe('User Authentication', () => {
+  let driver: WebDriver;
+  let loginPage: LoginPage;
+  
+  beforeAll(async () => {
+    driver = await new Builder().forBrowser('chrome').build();
+    loginPage = new LoginPage(driver);
+  });
+  
+  afterAll(async () => {
+    await driver.quit();
+  });
+  
+  it('should login with valid credentials', async () => {
+    await loginPage.login('user@example.com', 'password123');
+    await driver.wait(until.urlContains('/dashboard'));
+  });
+});
+```
+
+### Data Management
+```typescript
+// Use test data factories
+const testUser = createTestUser({
+  email: 'test@example.com',
+  role: 'admin'
+});
+
+// Use fixtures for complex setup
+const userData = loadTestData('admin-user.json');
+```
+
+## Error Prevention
+
+### Common Pitfalls to Avoid
+- Don't use Thread.sleep() for waiting
+- Don't use complex XPath selectors
+- Don't share WebDriver instances between tests
+- Don't ignore proper exception handling
+- Don't use hardcoded timeouts
+
+### Best Practices
+- Always use explicit waits
+- Implement proper exception handling
+- Use proper cleanup in teardown methods
+- Validate test data before using it
+- Use proper error messages in assertions
+
+## Performance Considerations
+
+- Use efficient locator strategies
+- Implement proper resource cleanup
+- Use parallel execution where possible
+- Optimize test execution time
+- Use proper browser management
+
+## Security and Privacy
+
+- Never commit sensitive test data
+- Use environment variables for secrets
+- Implement proper test data cleanup
+- Follow data privacy regulations in test data
+- Use proper authentication mechanisms in tests
+
+## Cross-Browser Testing
+
+- Test on multiple browsers (Chrome, Firefox, Edge, Safari)
+- Handle browser-specific behaviors
+- Use proper browser configuration
+- Test on different operating systems
+- Validate consistent functionality across platforms
+
+## Mobile Testing
+
+- Test on mobile devices and emulators
+- Handle touch interactions properly
+- Test responsive design
+- Validate mobile-specific functionality
+- Use proper mobile locator strategies
+
+## Debugging
+
+- Use proper logging for test failures
+- Implement screenshots on failure
+- Use browser developer tools
+- Leverage WebDriver logging
+- Implement proper error reporting
+
+Remember: The goal is to create maintainable, reliable, and efficient test automation that provides confidence in the application's quality while being easy to understand and modify.

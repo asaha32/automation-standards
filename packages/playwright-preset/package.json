@@ -1,0 +1,50 @@
+{
+  "name": "@your-org/ui-testing-playwright-preset",
+  "version": "1.0.0",
+  "description": "Playwright preset for UI testing standards",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/**/*",
+    "playwright.config.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write src"
+  },
+  "keywords": [
+    "playwright",
+    "testing",
+    "ui-testing",
+    "automation",
+    "preset"
+  ],
+  "author": "Your Organization",
+  "license": "MIT",
+  "dependencies": {
+    "@your-org/ui-testing-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "@playwright/test": ">=1.40.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/ui-testing-standards.git",
+    "directory": "packages/playwright-preset"
+  },
+  "publishConfig": {
+    "registry": "https://npm.your-org.com"
+  }
+}

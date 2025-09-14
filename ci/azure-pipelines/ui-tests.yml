@@ -1,0 +1,111 @@
+trigger:
+- main
+- develop
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  nodeVersion: '18.x'
+
+stages:
+- stage: Test
+  displayName: 'Run UI Tests'
+  jobs:
+  - job: PlaywrightTests
+    displayName: 'Playwright Tests'
+    pool:
+      vmImage: 'ubuntu-latest'
+    steps:
+    - task: NodeTool@0
+      inputs:
+        versionSpec: $(nodeVersion)
+      displayName: 'Install Node.js'
+    
+    - script: |
+        npm ci
+        npx playwright install --with-deps
+      displayName: 'Install dependencies and browsers'
+    
+    - script: npx playwright test
+      displayName: 'Run Playwright tests'
+    
+    - task: PublishTestResults@2
+      condition: always()
+      inputs:
+        testResultsFormat: 'JUnit'
+        testResultsFiles: 'test-results/results.xml'
+        testRunTitle: 'Playwright Tests'
+    
+    - task: PublishBuildArtifacts@1
+      condition: always()
+      inputs:
+        pathToPublish: 'test-results'
+        artifactName: 'playwright-results'
+  
+  - job: CypressTests
+    displayName: 'Cypress Tests'
+    pool:
+      vmImage: 'ubuntu-latest'
+    steps:
+    - task: NodeTool@0
+      inputs:
+        versionSpec: $(nodeVersion)
+      displayName: 'Install Node.js'
+    
+    - script: |
+        npm ci
+        npx cypress install
+      displayName: 'Install dependencies and Cypress'
+    
+    - script: npx cypress run
+      displayName: 'Run Cypress tests'
+    
+    - task: PublishTestResults@2
+      condition: always()
+      inputs:
+        testResultsFormat: 'JUnit'
+        testResultsFiles: 'test-results/junit.xml'
+        testRunTitle: 'Cypress Tests'
+    
+    - task: PublishBuildArtifacts@1
+      condition: always()
+      inputs:
+        pathToPublish: 'test-results'
+        artifactName: 'cypress-results'
+  
+  - job: SeleniumTests
+    displayName: 'Selenium Tests'
+    pool:
+      vmImage: 'ubuntu-latest'
+    steps:
+    - task: NodeTool@0
+      inputs:
+        versionSpec: $(nodeVersion)
+      displayName: 'Install Node.js'
+    
+    - script: npm ci
+      displayName: 'Install dependencies'
+    
+    - script: npm test
+      displayName: 'Run Selenium tests'
+    
+    - task: PublishTestResults@2
+      condition: always()
+      inputs:
+        testResultsFormat: 'JUnit'
+        testResultsFiles: 'test-results/junit.xml'
+        testRunTitle: 'Selenium Tests'
+    
+    - task: PublishCodeCoverageResults@1
+      condition: always()
+      inputs:
+        codeCoverageTool: 'Cobertura'
+        summaryFileLocation: 'coverage/cobertura-coverage.xml'
+        reportDirectory: 'coverage'
+    
+    - task: PublishBuildArtifacts@1
+      condition: always()
+      inputs:
+        pathToPublish: 'test-results'
+        artifactName: 'selenium-results'

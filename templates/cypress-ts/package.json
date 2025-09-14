@@ -1,0 +1,21 @@
+{
+  "name": "my-cypress-tests",
+  "version": "1.0.0",
+  "description": "Cypress test suite using UI testing standards",
+  "scripts": {
+    "test": "cypress run",
+    "test:open": "cypress open",
+    "test:headed": "cypress run --headed",
+    "test:debug": "cypress run --debug",
+    "lint": "eslint . --ext .ts",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@your-org/ui-testing-cypress-preset": "^1.0.0"
+  },
+  "devDependencies": {
+    "cypress": "^13.0.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}

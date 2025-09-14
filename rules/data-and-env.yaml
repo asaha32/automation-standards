@@ -1,0 +1,44 @@
+# Data and environment management rules
+# These rules ensure proper handling of test data and environments
+
+## Test Data Management
+- Use factories for test data creation
+- Implement proper data cleanup
+- Avoid hardcoded test data
+- Use environment-specific data sets
+
+## Environment Configuration
+- Use environment variables for configuration
+- Implement proper environment validation
+- Handle different deployment environments
+- Use secure configuration management
+
+## Data Privacy
+- Never use real user data in tests
+- Implement proper data anonymization
+- Follow data protection regulations
+- Use synthetic test data
+
+## Database Management
+- Use test-specific databases
+- Implement proper database seeding
+- Clean up test data after tests
+- Use database transactions for isolation
+
+## API Testing
+- Mock external APIs in tests
+- Use consistent API test data
+- Implement proper API response validation
+- Handle API rate limiting
+
+## File Management
+- Use temporary files for testing
+- Clean up test files after tests
+- Handle file uploads and downloads
+- Use proper file permissions
+
+## Configuration Management
+- Centralize configuration settings
+- Use configuration validation
+- Implement environment-specific configs
+- Document configuration options

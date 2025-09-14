@@ -1,0 +1,44 @@
+# Test reporting and documentation rules
+# These rules ensure comprehensive test reporting and documentation
+
+## Test Reporting
+- Generate comprehensive test reports
+- Include screenshots and videos on failures
+- Provide detailed failure information
+- Track test execution metrics
+
+## Documentation
+- Document test scenarios and expected behavior
+- Maintain up-to-date test documentation
+- Include troubleshooting guides
+- Document test data requirements
+
+## Metrics and Analytics
+- Track test coverage and quality metrics
+- Monitor test execution trends
+- Analyze test failure patterns
+- Report on test health
+
+## CI/CD Integration
+- Integrate with continuous integration pipelines
+- Provide test results in pull requests
+- Generate deployment readiness reports
+- Alert on test failures
+
+## Test Artifacts
+- Save test artifacts for debugging
+- Include logs and error traces
+- Generate performance reports
+- Archive test results
+
+## Communication
+- Notify stakeholders of test results
+- Provide clear test status updates
+- Share test insights with teams
+- Document test strategy and approach
+
+## Quality Gates
+- Implement quality gates based on test results
+- Define test coverage requirements
+- Set performance benchmarks
+- Establish reliability thresholds
